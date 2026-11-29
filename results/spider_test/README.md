@@ -1,6 +1,6 @@
 # Spider 1.0 test
 
-[Итоговый отчёт по Base 0.5B, 1.5B и 3B](../../docs/participant2_report.md)
+[Итоговый отчёт по Base 0.5B, 1.5B и 3B](../../docs/participant2_report.md) · [Скачать ZIP с результатами, ноутбуком и отчётом](Qwen2.5-Base-Spider-test.zip)
 
 ## Сравнение размеров Base на Spider test
 
