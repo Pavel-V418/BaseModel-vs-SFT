@@ -6,7 +6,7 @@
 
 По вопросу на естественном языке и схеме базы модель пишет SQL. Мы сравнили базовые и дообученные Qwen2.5-0.5B, 1.5B и 3B на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
 
-[Эксперимент 1](experiments/experiment_1/README.md) · [Эксперимент 2](experiments/experiment_2/README.md) · [Эксперимент 3](experiments/experiment_3/README.md) · [Результаты сравнения](experiments/experiment_3/results/comparison_results) · [Запуск оценки в Kaggle](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
+[Эксперимент 1](experiments/experiment_1/README.md) · [Эксперимент 2](experiments/experiment_2/README.md) · [Эксперимент 3](experiments/experiment_3/README.md) · [Эксперимент 5](experiments/experiment_5/README.md) · [Результаты сравнения](experiments/experiment_3/results/comparison_results) · [Запуск оценки в Kaggle](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
 
 ## Эксперимент 1. Объём обучающей выборки
 
@@ -43,6 +43,10 @@ Base 3B показала наибольшую Execution Accuracy среди ба
 Для каждого размера совпадают ревизия базовой модели, порядок вопросов и настройки генерации v3. Base 0.5B взята из предыдущего прогона с пересчётом SQL оценщиком v3. У 3B базовый замер выполнен в FP16, а SFT — с 4-битной базой NF4. Прирост 3B отражает разницу между этими конфигурациями. [Отчёт участника №2](experiments/experiment_3/results/comparison_results/base/report.md) · [Исходный ZIP](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/5ebcb9296e5c14a046f7bb68d9e604ebef35f1f2/results/spider_test/Qwen2.5-Base-Spider-test.zip)
 
 ![Execution Accuracy базовых и дообученных Qwen2.5 на Spider test](experiments/experiment_3/results/comparison_results/base_vs_sft.png)
+
+## Эксперимент 5. Анализ ошибок и порядок таблиц
+
+Для Base, SFT Original и SFT Expanded проверены четыре порядка таблиц на 1 034 вопросах Spider dev. [Отчёт, анализ ошибок и графики](experiments/experiment_5/README.md)
 
 ## Данные и протокол
 
