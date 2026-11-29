@@ -110,6 +110,22 @@ Qwen2.5-1.5B Base и Qwen2.5-3B Base прогнаны в Kaggle на Tesla T4 в
 
 [JSONL и JSON метрик](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/participant-2/evaluation/results/spider_test) · [Проверка и метрики Spider](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/participant-2/evaluation/results/spider_test/base_size_audit.json)
 
+## Попарное сравнение Base и SFT Expanded
+
+Base и SFT для каждого размера оценены на 2147 вопросах Spider 1.0 test с проектным оценщиком v3. В опубликованных замерах использовались zero-shot, greedy, batch 16, левый padding, лимит 256 токенов и seed 42. [Отчёт команды по SFT](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/0db7ce9/README.md)
+
+| Размер | Base, проектная Execution Accuracy | SFT Expanded, проектная Execution Accuracy | Разница SFT − Base |
+|---|---:|---:|---:|
+| 1.5B | 47,69% (1024/2147) | 61,57% (1322/2147) | +13,88 п. п. (+298) |
+| 3B | 55,29% (1187/2147) | 59,76% (1283/2147) | +4,47 п. п. (+96) |
+
+| Размер | Текстовый Exact Match, Base → SFT | Valid SQL, Base → SFT |
+|---|---:|---:|
+| 1.5B | 14,72% → 39,96% | 81,93% → 84,21% |
+| 3B | 17,98% → 40,38% | 89,01% → 82,21% |
+
+Оба замера 1.5B выполнены с базой FP16. Для 3B исторический SFT-замер выполнен с базой NF4, Base — с FP16. Поэтому разница для 3B включает влияние режима инференса. Значения SFT в этой таблице взяты из сводки команды. [Результаты Base](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/2fc97118e6e9af5b2b0b0c5297684a3f94a59bf2/results/spider_test)
+
 ## Материалы
 
 [Методика и команды запуска](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/participant-2/evaluation/docs/evaluation.md) · [Ноутбуки Colab](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/participant-2/evaluation/notebooks) · [Ветка оценщика](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/participant-2/evaluation)
