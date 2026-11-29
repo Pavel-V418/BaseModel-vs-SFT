@@ -4,7 +4,7 @@
 
 Проектная практика НИЯУ МИФИ
 
-По вопросу на естественном языке и схеме базы модель пишет SQL. Мы проверили, насколько дообучение помогает Qwen2.5-0.5B, а затем сравнили три размера дообученных моделей на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
+По вопросу на естественном языке и схеме базы модель пишет SQL. Мы сравнили базовые и дообученные Qwen2.5-0.5B, 1.5B и 3B на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
 
 [Результаты сравнения](results/comparison_results) · [Запуск оценки в Kaggle](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
 
@@ -22,17 +22,19 @@
 
 SFT Original дал прирост **28,88 п. п.** к Base. Результат Expanded оказался на **4,66 п. п.** ниже Original. [Исходные результаты Base и SFT](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/1bf6018f71a58551ca6f66077c7a1839a68f1f88/results/spider_test/README.md)
 
-### Как сравниваются три размера после SFT Expanded
+### Base и SFT Expanded по размерам
 
-| Модель | Метод | Execution Accuracy | Exact Match | Valid SQL |
-| --- | --- | ---: | ---: | ---: |
-| Qwen2.5-0.5B | LoRA | 46,30% (994 / 2 147) | 32,60% | 70,84% |
-| **Qwen2.5-1.5B** | LoRA | **61,57% (1 322 / 2 147)** | 39,96% | **84,21%** |
-| Qwen2.5-3B | QLoRA (NF4) | 59,76% (1 283 / 2 147) | **40,38%** | 82,21% |
+| Модель | Base | SFT Expanded | Прирост |
+| --- | ---: | ---: | ---: |
+| Qwen2.5-0.5B | 22,08% (474 / 2 147) | 46,30% (994 / 2 147) | **+24,22 п. п.** |
+| Qwen2.5-1.5B | 47,69% (1 024 / 2 147) | 61,57% (1 322 / 2 147) | **+13,88 п. п.** |
+| Qwen2.5-3B | 55,29% (1 187 / 2 147) | 59,76% (1 283 / 2 147) | **+4,47 п. п.** |
 
-Модель 1.5B решила на **39 вопросов больше**, чем 3B, и лидировала на уровнях medium, hard и extra. У 3B лучший результат на easy и самый высокий текстовый Exact Match. В этой серии 3B оценивалась с 4-битной базой NF4, а 0.5B и 1.5B — в FP16. [Сводная таблица](results/comparison_results/comparison.csv) · [Разбивка по сложности](results/comparison_results/by_difficulty.csv) · [Попарное сравнение](results/comparison_results/pairwise_execution.csv)
+Base 3B показала наибольшую Execution Accuracy среди базовых моделей. После SFT лидировала 1.5B с 1 322 совпавшими результатами. У 0.5B наибольший прирост. У 3B SFT остался лучший текстовый Exact Match (40,38%). [Сводка Base и SFT](results/comparison_results/base_vs_sft.csv) · [Разбивка по сложности](results/comparison_results/base_vs_sft_by_difficulty.csv) · [Сравнение моделей после SFT](results/comparison_results/comparison.csv)
 
-![Сравнение метрик трёх моделей на Spider 1.0 test](results/comparison_results/overall.png)
+Для каждого размера совпадают ревизия базовой модели, порядок вопросов и настройки генерации v3. Base 0.5B взята из предыдущего прогона с пересчётом SQL оценщиком v3. У 3B базовый замер выполнен в FP16, а SFT — с 4-битной базой NF4. Прирост 3B отражает разницу между этими конфигурациями. [Отчёт участника №2](results/comparison_results/base/report.md) · [Исходный ZIP](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/5ebcb9296e5c14a046f7bb68d9e604ebef35f1f2/results/spider_test/Qwen2.5-Base-Spider-test.zip)
+
+![Execution Accuracy базовых и дообученных Qwen2.5 на Spider test](results/comparison_results/base_vs_sft.png)
 
 ## Данные и протокол
 
@@ -65,7 +67,8 @@ SFT Original дал прирост **28,88 п. п.** к Base. Результат
    | 3B | [Обучение QLoRA](notebooks/kaggle_train_3b_qlora.ipynb) | 0,6924 → 0,2059 |
 
 2. **Оценка 0.5B и 1.5B.** Подключите адаптеры и запустите [ноутбук оценки двух моделей](notebooks/kaggle_evaluate_sft_spider_test.ipynb). Начните со smoke на 24 вопросах, затем включите `RUN_FULL`. [Подробная инструкция](notebooks/kaggle_evaluate_sft_spider_test.md)
-3. **Сравнение трёх моделей.** В [ноутбуке сравнения](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) подключите сохранённые результаты 0.5B и 1.5B и архив адаптера 3B. Ноутбук проверяет предыдущие результаты, генерирует ответы 3B и собирает общие таблицы и графики. Исходники оценщика v3 включены в ноутбук и проверяются по хешам Git.
+3. **Сравнение трёх моделей после SFT.** В [ноутбуке сравнения](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) подключите сохранённые результаты 0.5B и 1.5B и архив адаптера 3B. Ноутбук проверяет предыдущие результаты, генерирует ответы 3B и собирает общие таблицы и графики. Исходники оценщика v3 включены в ноутбук и проверяются по хешам Git.
+4. **Замеры Base.** [Ноутбук участника №2](results/comparison_results/base/kaggle_spider_base_sizes.ipynb) воспроизводит полные прогоны 1.5B и 3B. Отчёт и сохранённые предсказания всех трёх размеров лежат в [папке Base](results/comparison_results/base).
 
 Для локальной подготовки Expanded распакуйте содержимое `spider_data/` из официального архива в `data/spider/` и выполните команды из корня проекта.
 
