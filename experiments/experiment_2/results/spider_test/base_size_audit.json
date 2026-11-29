@@ -1,0 +1,144 @@
+{
+  "platform": "Kaggle",
+  "gpu_inference_precision": "FP16",
+  "run_url": "https://www.kaggle.com/code/shlalpha/spider-base-1-5b-and-3b-v3?scriptVersionId=375753321",
+  "question_set_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+  "independent_sql_replay": {
+    "base_1.5b_zero": {
+      "sqlite_version_for_replay": "3.50.4",
+      "replay_disagreements": [],
+      "execution_matches": 1024,
+      "questions": 2147
+    },
+    "base_3b_zero": {
+      "sqlite_version_for_replay": "3.50.4",
+      "replay_disagreements": [],
+      "execution_matches": 1187,
+      "questions": 2147
+    }
+  },
+  "legacy_spider": {
+    "upstream_commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+    "protocol": "legacy",
+    "sqlite_version": "3.50.4",
+    "query_timeout_seconds": 5.0,
+    "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "gold_parse_errors": [],
+    "test_suite_files_per_database": null,
+    "runs": {
+      "base_1.5b_zero": {
+        "num_examples": 2147,
+        "predictions_sha256": "0974cafb4e568c7c75357f873681736e5e75fc599ed51900a77db49e1d61ec5b",
+        "exact_set_match": {
+          "correct": 661,
+          "evaluated": 2147,
+          "accuracy": 0.3078714485328365
+        },
+        "execution_accuracy": {
+          "correct": 805,
+          "evaluated": 2147,
+          "accuracy": 0.37494177922682814
+        },
+        "errors": {
+          "prediction_parser": 829
+        },
+        "agreement": {
+          "exact": {
+            "project_1_spider_1": 316,
+            "project_0_spider_1": 345,
+            "project_0_spider_0": 1486
+          },
+          "execution": {
+            "project_1_spider_1": 778,
+            "project_0_spider_0": 1096,
+            "project_1_spider_0": 246,
+            "project_0_spider_1": 27
+          }
+        }
+      },
+      "base_3b_zero": {
+        "num_examples": 2147,
+        "predictions_sha256": "ba6a02e80d43852bdc28c5be8238a3bb84dc7ac384e650b9a4b8c4b5033e7cba",
+        "exact_set_match": {
+          "correct": 865,
+          "evaluated": 2147,
+          "accuracy": 0.4028877503493246
+        },
+        "execution_accuracy": {
+          "correct": 1073,
+          "evaluated": 2147,
+          "accuracy": 0.4997671169073125
+        },
+        "errors": {
+          "prediction_parser": 470
+        },
+        "agreement": {
+          "exact": {
+            "project_1_spider_1": 386,
+            "project_0_spider_1": 479,
+            "project_0_spider_0": 1282
+          },
+          "execution": {
+            "project_1_spider_1": 1016,
+            "project_1_spider_0": 171,
+            "project_0_spider_0": 903,
+            "project_0_spider_1": 57
+          }
+        }
+      }
+    }
+  },
+  "structural_spider": {
+    "upstream_commit": "e97acc546ecbee8fa27fa8dbf025ef61493a876c",
+    "protocol": "test-suite",
+    "sqlite_version": "3.50.4",
+    "query_timeout_seconds": 5.0,
+    "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "gold_parse_errors": [],
+    "test_suite_files_per_database": null,
+    "runs": {
+      "base_1.5b_zero": {
+        "num_examples": 2147,
+        "predictions_sha256": "0974cafb4e568c7c75357f873681736e5e75fc599ed51900a77db49e1d61ec5b",
+        "exact_set_match": {
+          "correct": 661,
+          "evaluated": 2147,
+          "accuracy": 0.3078714485328365
+        },
+        "execution_accuracy": null,
+        "errors": {
+          "prediction_parser": 829
+        },
+        "agreement": {
+          "exact": {
+            "project_1_spider_1": 316,
+            "project_0_spider_1": 345,
+            "project_0_spider_0": 1486
+          },
+          "execution": {}
+        }
+      },
+      "base_3b_zero": {
+        "num_examples": 2147,
+        "predictions_sha256": "ba6a02e80d43852bdc28c5be8238a3bb84dc7ac384e650b9a4b8c4b5033e7cba",
+        "exact_set_match": {
+          "correct": 865,
+          "evaluated": 2147,
+          "accuracy": 0.4028877503493246
+        },
+        "execution_accuracy": null,
+        "errors": {
+          "prediction_parser": 471
+        },
+        "agreement": {
+          "exact": {
+            "project_1_spider_1": 386,
+            "project_0_spider_1": 479,
+            "project_0_spider_0": 1282
+          },
+          "execution": {}
+        }
+      }
+    }
+  }
+}

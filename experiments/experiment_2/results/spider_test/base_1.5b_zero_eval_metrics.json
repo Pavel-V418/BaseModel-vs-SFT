@@ -1,0 +1,65 @@
+{
+  "run_name": "base_1.5b_zero",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "adapter": null,
+  "adapter_sha256": null,
+  "mode": "zero",
+  "fewshot_sha256": null,
+  "chat_template": false,
+  "spider_archive_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "dataset_split": "Spider 1.0 test",
+  "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+  "source_commit": "1bf6018f71a58551ca6f66077c7a1839a68f1f88",
+  "evaluation_version": 3,
+  "num_examples": 2147,
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.15.0"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 256,
+    "batch_size": 16,
+    "padding_side": "left",
+    "seed": 42
+  },
+  "query_timeout_seconds": 5.0,
+  "predictions_sha256": "0974cafb4e568c7c75357f873681736e5e75fc599ed51900a77db49e1d61ec5b",
+  "overall": {
+    "execution_accuracy": 0.4769445738239404,
+    "exact_match": 0.1471821145784816,
+    "valid_sql_rate": 0.8192827200745226,
+    "stop_rate": 0.5156031672100605
+  },
+  "by_difficulty": {
+    "easy": {
+      "execution_accuracy": 0.7276595744680852,
+      "exact_match": 0.5,
+      "valid_sql_rate": 0.9425531914893617,
+      "stop_rate": 0.6404255319148936
+    },
+    "medium": {
+      "execution_accuracy": 0.5274212368728122,
+      "exact_match": 0.03500583430571762,
+      "valid_sql_rate": 0.8494749124854143,
+      "stop_rate": 0.4644107351225204
+    },
+    "hard": {
+      "execution_accuracy": 0.31533477321814257,
+      "exact_match": 0.10583153347732181,
+      "valid_sql_rate": 0.7408207343412527,
+      "stop_rate": 0.4924406047516199
+    },
+    "extra": {
+      "execution_accuracy": 0.23529411764705882,
+      "exact_match": 0.0056022408963585435,
+      "valid_sql_rate": 0.6862745098039216,
+      "stop_rate": 0.5042016806722689
+    }
+  }
+}
