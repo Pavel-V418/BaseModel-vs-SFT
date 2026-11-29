@@ -6,9 +6,13 @@
 
 По вопросу на естественном языке и схеме базы модель пишет SQL. Мы сравнили базовые и дообученные Qwen2.5-0.5B, 1.5B и 3B на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
 
-[Эксперимент 3](experiments/experiment_3/README.md) · [Результаты сравнения](experiments/experiment_3/results/comparison_results) · [Запуск оценки в Kaggle](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
+[Эксперимент 1](experiments/experiment_1/README.md) · [Эксперимент 3](experiments/experiment_3/README.md) · [Результаты сравнения](experiments/experiment_3/results/comparison_results) · [Запуск оценки в Kaggle](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
 
-## Что показал эксперимент
+## Эксперимент 1. Объём обучающей выборки
+
+Qwen2.5‑0.5B с LoRA получила **32,79%**, **41,78%** и **47,97%** Execution Accuracy при обучении на 500, 2 000 и 6 563 примерах из Spider Expanded. Все три запуска оценивались на одних и тех же 2 147 вопросах. [Отчёт и условия сравнения](experiments/experiment_1/README.md)
+
+## Эксперимент 3. Base и SFT по размерам
 
 ### Что меняет SFT у Qwen2.5-0.5B
 
