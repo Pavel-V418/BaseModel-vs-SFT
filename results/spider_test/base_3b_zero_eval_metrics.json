@@ -1,0 +1,65 @@
+{
+  "run_name": "base_3b_zero",
+  "model": "Qwen/Qwen2.5-3B",
+  "model_revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+  "adapter": null,
+  "adapter_sha256": null,
+  "mode": "zero",
+  "fewshot_sha256": null,
+  "chat_template": false,
+  "spider_archive_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "dataset_split": "Spider 1.0 test",
+  "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+  "source_commit": "1bf6018f71a58551ca6f66077c7a1839a68f1f88",
+  "evaluation_version": 3,
+  "num_examples": 2147,
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.15.0"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 256,
+    "batch_size": 16,
+    "padding_side": "left",
+    "seed": 42
+  },
+  "query_timeout_seconds": 5.0,
+  "predictions_sha256": "ba6a02e80d43852bdc28c5be8238a3bb84dc7ac384e650b9a4b8c4b5033e7cba",
+  "overall": {
+    "execution_accuracy": 0.5528644620400559,
+    "exact_match": 0.17978574755472754,
+    "valid_sql_rate": 0.8900791802515138,
+    "stop_rate": 0.9948765719608756
+  },
+  "by_difficulty": {
+    "easy": {
+      "execution_accuracy": 0.7829787234042553,
+      "exact_match": 0.5936170212765958,
+      "valid_sql_rate": 0.9851063829787234,
+      "stop_rate": 0.9957446808510638
+    },
+    "medium": {
+      "execution_accuracy": 0.6009334889148191,
+      "exact_match": 0.040840140023337225,
+      "valid_sql_rate": 0.9206534422403734,
+      "stop_rate": 0.9964994165694282
+    },
+    "hard": {
+      "execution_accuracy": 0.4168466522678186,
+      "exact_match": 0.1490280777537797,
+      "valid_sql_rate": 0.8747300215982722,
+      "stop_rate": 0.9978401727861771
+    },
+    "extra": {
+      "execution_accuracy": 0.31092436974789917,
+      "exact_match": 0.008403361344537815,
+      "valid_sql_rate": 0.711484593837535,
+      "stop_rate": 0.9859943977591037
+    }
+  }
+}
