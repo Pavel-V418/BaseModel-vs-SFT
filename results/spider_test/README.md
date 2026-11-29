@@ -39,6 +39,12 @@ Qwen2.5-1.5B Base и Qwen2.5-3B Base прогнаны в Kaggle на Tesla T4 в
 
 [JSONL и JSON метрик](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/participant-2/evaluation/results/spider_test) · [Проверка и метрики Spider](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/participant-2/evaluation/results/spider_test/base_size_audit.json)
 
+## Контрольный прогон Qwen2.5-3B Base в NF4
+
+Base 3B NF4 получил **51,37%** (1103/2147). SFT 3B при той же загрузке NF4 получил 59,76% (1283/2147), разница +8,38 п. п.
+
+[JSONL](base_3b_nf4_zero_eval.jsonl) · [Метрики](base_3b_nf4_zero_eval_metrics.json) · [Аудит](base_3b_nf4_audit.json) · [Наблюдения в отчёте](../../docs/participant2_report.md)
+
 ## Ранее опубликованные конфигурации
 
 Пять конфигураций на 2147 вопросах из 40 баз. Проектные метрики пересчитаны оценщиком v3 из сохранённых ответов.
