@@ -1,0 +1,4 @@
+model_a,model_b,both_correct,only_a,only_b,both_wrong
+0.5B,1.5B,907,87,415,738
+0.5B,3B,869,125,414,739
+1.5B,3B,1080,242,203,622

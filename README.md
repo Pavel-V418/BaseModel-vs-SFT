@@ -6,7 +6,7 @@
 
 По вопросу на естественном языке и схеме базы модель пишет SQL. Мы сравнили базовые и дообученные Qwen2.5-0.5B, 1.5B и 3B на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
 
-[Результаты сравнения](results/comparison_results) · [Запуск оценки в Kaggle](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
+[Эксперимент 3](experiments/experiment_3/README.md) · [Результаты сравнения](experiments/experiment_3/results/comparison_results) · [Запуск оценки в Kaggle](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](docs/data.md)
 
 ## Что показал эксперимент
 
@@ -30,13 +30,30 @@ SFT Original дал прирост **28,88 п. п.** к Base. Результат
 | Qwen2.5-1.5B | 47,69% (1 024 / 2 147) | 61,57% (1 322 / 2 147) | **+13,88 п. п.** |
 | Qwen2.5-3B | 55,29% (1 187 / 2 147) | 59,76% (1 283 / 2 147) | **+4,47 п. п.** |
 
-Base 3B показала наибольшую Execution Accuracy среди базовых моделей. После SFT лидировала 1.5B с 1 322 совпавшими результатами. У 0.5B наибольший прирост. У 3B SFT остался лучший текстовый Exact Match (40,38%). [Сводка Base и SFT](results/comparison_results/base_vs_sft.csv) · [Разбивка по сложности](results/comparison_results/base_vs_sft_by_difficulty.csv) · [Сравнение моделей после SFT](results/comparison_results/comparison.csv)
+Base 3B показала наибольшую Execution Accuracy среди базовых моделей. После SFT лидировала 1.5B с 1 322 совпавшими результатами. У 0.5B наибольший прирост. У 3B SFT остался лучший текстовый Exact Match (40,38%). [Сводка Base и SFT](experiments/experiment_3/results/comparison_results/base_vs_sft.csv) · [Разбивка по сложности](experiments/experiment_3/results/comparison_results/base_vs_sft_by_difficulty.csv) · [Сравнение моделей после SFT](experiments/experiment_3/results/comparison_results/comparison.csv)
 
-Для каждого размера совпадают ревизия базовой модели, порядок вопросов и настройки генерации v3. Base 0.5B взята из предыдущего прогона с пересчётом SQL оценщиком v3. У 3B базовый замер выполнен в FP16, а SFT — с 4-битной базой NF4. Прирост 3B отражает разницу между этими конфигурациями. [Отчёт участника №2](results/comparison_results/base/report.md) · [Исходный ZIP](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/5ebcb9296e5c14a046f7bb68d9e604ebef35f1f2/results/spider_test/Qwen2.5-Base-Spider-test.zip)
+Для каждого размера совпадают ревизия базовой модели, порядок вопросов и настройки генерации v3. Base 0.5B взята из предыдущего прогона с пересчётом SQL оценщиком v3. У 3B базовый замер выполнен в FP16, а SFT — с 4-битной базой NF4. Прирост 3B отражает разницу между этими конфигурациями. [Отчёт участника №2](experiments/experiment_3/results/comparison_results/base/report.md) · [Исходный ZIP](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/5ebcb9296e5c14a046f7bb68d9e604ebef35f1f2/results/spider_test/Qwen2.5-Base-Spider-test.zip)
 
-![Execution Accuracy базовых и дообученных Qwen2.5 на Spider test](results/comparison_results/base_vs_sft.png)
+![Execution Accuracy базовых и дообученных Qwen2.5 на Spider test](experiments/experiment_3/results/comparison_results/base_vs_sft.png)
 
 ## Данные и протокол
+
+### Архив в репозитории
+
+В папке [`data/`](data) лежит [`spider_expanded_restored.zip`](data/spider_expanded_restored.zip), готовый набор для обучения. Его восстановили из официального Spider 1.0 по коду проекта из коммита `9b02b741ae880794c09f48dc76ddd609aa5b82cc`. В обучении использованы `train_spider.json` и дополнительные примеры из `train_others.json`. Базы для валидации выделены с seed 42. В манифесте архива записаны исходный коммит и контрольные суммы файлов. Побайтовая идентичность историческим файлам train/val не подтверждена.
+
+| Файл внутри ZIP | Содержимое |
+| --- | --- |
+| `train.jsonl` | 8 222 примера для обучения |
+| `val.jsonl` | 434 примера исходной валидации |
+| `val_used_300.jsonl` | 300 вопросов, использованных для валидации 3B |
+| `test.jsonl` | 1 034 вопроса официального Spider dev |
+
+**SHA-256 архива Expanded** — `e73377bf3140867131efe475ede4ab7b2d0d001b61b0ab494752da5f6072cb2d`.
+
+Для повторения итоговой оценки нужен официальный `spider_data.zip` с `test.json`, `test_tables.json` и SQLite-базами в `test_database/`. Скачать и распаковать исходный Spider в `data/spider/` можно скриптом [`scripts/download_spider.sh`](scripts/download_spider.sh). Ноутбуки оценки также принимают оригинальный ZIP как Kaggle Input. SHA-256 исходного ZIP — `00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b`. В [результатах эксперимента 3](experiments/experiment_3/results/comparison_results/test.jsonl) уже сохранены 2 147 подготовленных тестовых вопросов с промптами и эталонным SQL. [Официальная страница Spider 1.0](https://yale-lily.github.io/spider/)
+
+### Выборки и настройки оценки
 
 | Выборка | Вопросов | Назначение |
 | --- | ---: | --- |
@@ -46,7 +63,7 @@ Base 3B показала наибольшую Execution Accuracy среди ба
 | Официальный Spider dev | 1 034 | Отдельный исторический замер. `src.data` сохраняет dev под именем `test.jsonl` |
 | **Официальный Spider test** | **2 147** | Итоговый замер на 40 базах из `test_database/` |
 
-Для трёх запусков Expanded использовались две эпохи, seed 42, learning rate `1e-4` и ранг адаптера 16. Ошибка обучения считалась по SQL-ответу. Для 3B набор Expanded восстановлен по коду и сверён по составу сплитов и статистикам. Побайтовая идентичность исходным историческим файлам train/val не подтверждена. [Документация по данным](docs/data.md) · [Официальный Spider 1.0](https://yale-lily.github.io/spider/)
+Для трёх запусков Expanded использовались две эпохи, seed 42, learning rate `1e-4` и ранг адаптера 16. Ошибка обучения считалась по SQL-ответу. [Документация по данным](docs/data.md) · [Официальный Spider 1.0](https://yale-lily.github.io/spider/)
 
 При итоговой оценке модель получает схему и исходный вопрос в русском шаблоне `Схема базы / Вопрос / SQL`. Для всех моделей применяются zero-shot и greedy-генерация, до 256 новых токенов, batch 16, левый padding и seed 42. Предсказание и эталон выполняются в отдельных read-only соединениях SQLite с лимитом 5 секунд на запрос.
 
@@ -62,13 +79,13 @@ Base 3B показала наибольшую Execution Accuracy среди ба
 
    | Модель | Ноутбук | Validation loss до → после |
    | --- | --- | ---: |
-   | 0.5B | [Обучение LoRA](notebooks/kaggle_train.ipynb) | 0,7540 → 0,2841 |
-   | 1.5B | [Обучение LoRA](notebooks/kaggle_train_1.5b.ipynb) | 0,6558 → 0,2072 |
-   | 3B | [Обучение QLoRA](notebooks/kaggle_train_3b_qlora.ipynb) | 0,6924 → 0,2059 |
+   | 0.5B | [Обучение LoRA](experiments/experiment_3/notebooks/kaggle_train.ipynb) | 0,7540 → 0,2841 |
+   | 1.5B | [Обучение LoRA](experiments/experiment_3/notebooks/kaggle_train_1.5b.ipynb) | 0,6558 → 0,2072 |
+   | 3B | [Обучение QLoRA](experiments/experiment_3/notebooks/kaggle_train_3b_qlora.ipynb) | 0,6924 → 0,2059 |
 
-2. **Оценка 0.5B и 1.5B.** Подключите адаптеры и запустите [ноутбук оценки двух моделей](notebooks/kaggle_evaluate_sft_spider_test.ipynb). Начните со smoke на 24 вопросах, затем включите `RUN_FULL`. [Подробная инструкция](notebooks/kaggle_evaluate_sft_spider_test.md)
-3. **Сравнение трёх моделей после SFT.** В [ноутбуке сравнения](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) подключите сохранённые результаты 0.5B и 1.5B и архив адаптера 3B. Ноутбук проверяет предыдущие результаты, генерирует ответы 3B и собирает общие таблицы и графики. Исходники оценщика v3 включены в ноутбук и проверяются по хешам Git.
-4. **Замеры Base.** [Ноутбук участника №2](results/comparison_results/base/kaggle_spider_base_sizes.ipynb) воспроизводит полные прогоны 1.5B и 3B. Отчёт и сохранённые предсказания всех трёх размеров лежат в [папке Base](results/comparison_results/base).
+2. **Оценка 0.5B и 1.5B.** Подключите адаптеры и запустите [ноутбук оценки двух моделей](experiments/experiment_3/notebooks/kaggle_evaluate_sft_spider_test.ipynb). Начните со smoke на 24 вопросах, затем включите `RUN_FULL`. [Подробная инструкция](experiments/experiment_3/notebooks/kaggle_evaluate_sft_spider_test.md)
+3. **Сравнение трёх моделей после SFT.** В [ноутбуке сравнения](experiments/experiment_3/notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) подключите сохранённые результаты 0.5B и 1.5B и архив адаптера 3B. Ноутбук проверяет предыдущие результаты, генерирует ответы 3B и собирает общие таблицы и графики. Исходники оценщика v3 включены в ноутбук и проверяются по хешам Git.
+4. **Замеры Base.** [Ноутбук участника №2](experiments/experiment_3/results/comparison_results/base/kaggle_spider_base_sizes.ipynb) воспроизводит полные прогоны 1.5B и 3B. Отчёт и сохранённые предсказания всех трёх размеров лежат в [папке Base](experiments/experiment_3/results/comparison_results/base).
 
 Для локальной подготовки Expanded распакуйте содержимое `spider_data/` из официального архива в `data/spider/` и выполните команды из корня проекта.
 
@@ -85,9 +102,9 @@ python -m src.data --spider_dir data/spider --out_dir data/spider_others --val_s
 | --- | --- |
 | [`configs/`](configs) | Конфигурации LoRA, QLoRA и отдельного эксперимента Full Fine-Tuning |
 | [`src/`](src) | Подготовка данных, обучение, графики и запуск Kaggle-оценки |
-| [`notebooks/`](notebooks) | Ноутбуки обучения и оценки |
-| [`results/training_0.5b/`](results/training_0.5b) · [`training_1.5b/`](results/training_1.5b) · [`training_3b/`](results/training_3b) | Отчёты, история обучения и графики по моделям |
-| [`results/comparison_results/`](results/comparison_results) | Метрики, предсказания по каждому вопросу, графики и [манифест SHA‑256](results/comparison_results/manifest.json) |
+| [`notebooks/`](experiments/experiment_3/notebooks) | Ноутбуки обучения и оценки |
+| [`results/training_0.5b/`](experiments/experiment_3/results/training_0.5b) · [`training_1.5b/`](experiments/experiment_3/results/training_1.5b) · [`training_3b/`](experiments/experiment_3/results/training_3b) | Отчёты, история обучения и графики по моделям |
+| [`results/comparison_results/`](experiments/experiment_3/results/comparison_results) | Метрики, предсказания по каждому вопросу, графики и [манифест SHA‑256](experiments/experiment_3/results/comparison_results/manifest.json) |
 | [`tests/`](tests) | Тесты подготовки данных и парсера |
 
-Исходные SQLite-базы и веса адаптеров подключаются отдельно. В `results/` хранятся отчёты обучения и результаты оценки.
+Исходные SQLite-базы и веса адаптеров подключаются отдельно. Отчёты и результаты оценки хранятся в `experiments/experiment_3/results/`.

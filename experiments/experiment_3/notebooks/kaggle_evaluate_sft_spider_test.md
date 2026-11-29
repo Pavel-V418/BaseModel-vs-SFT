@@ -4,7 +4,7 @@
 
 ## Запуск
 
-1. В приватный Kaggle Dataset загрузите обновлённый [kaggle_sft_spider_test.py](../src/kaggle_sft_spider_test.py) и оба архива:
+1. В приватный Kaggle Dataset загрузите обновлённый [kaggle_sft_spider_test.py](../../../src/kaggle_sft_spider_test.py) и оба архива:
 
    - `results_sft_0.5b_nfull_others_r16_lr1e-4_s42_2ep.zip`
    - `results_sft_1.5b_nfull_others_r16_lr1e-4_s42_2ep.zip`

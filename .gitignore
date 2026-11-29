@@ -10,6 +10,7 @@ venv/
 # Данные, веса, логи — не храним в git
 data/*
 !data/.gitkeep
+!data/spider_expanded_restored.zip
 outputs/*
 !outputs/.gitkeep
 *.safetensors
