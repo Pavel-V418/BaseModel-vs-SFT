@@ -1,0 +1,199 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\newfontfamily\cyrillicfont{PT Sans}
+\newfontfamily\cyrillicfontsf{PT Sans}
+\newfontfamily\cyrillicfonttt{PT Sans}
+\usepackage{geometry}
+\geometry{left=25mm,right=20mm,top=20mm,bottom=20mm}
+\usepackage{setspace}\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{longtable}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\large \textbf{НИЯУ МИФИ}}\\[0.5cm]
+{\large Проектная практика}\\[1cm]
+{\LARGE \textbf{Отчёт по части работы участника №4}}\\[1.2cm]
+{\Large \textbf{Сравнение Full Fine-Tuning и LoRA для Qwen2.5-0.5B}}\\[1.2cm]
+\end{center}
+\noindent\textbf{Проект:} Base Model vs SFT\\
+\textbf{Участник:} №4\\
+\textbf{Исследуемая модель:} Qwen2.5-0.5B\\
+\textbf{Дата:} 30 ноября 2026 г.
+\vfill
+\begin{center}Москва, 2026\end{center}
+\newpage
+
+\section{Исследовательский вопрос}
+Как Full Fine-Tuning и параметрически эффективное обучение LoRA влияют на качество генерации SQL, время обучения, размер сохранённых весов и скорость инференса Qwen2.5-0.5B на расширенном Spider?
+
+\section{Гипотеза}
+LoRA должна обеспечить близкое к Full Fine-Tuning качество при существенно меньшем числе обучаемых параметров и меньшем размере результата. Full Fine-Tuning может изменить все параметры модели, но требует сохранения полной модели и не гарантирует лучшую Execution Accuracy при одинаковом числе эпох.
+
+\section{Исходная модель и baseline}
+В эксперименте использована базовая модель \texttt{Qwen/Qwen2.5-0.5B}. В обоих вариантах применялись один и тот же шаблон prompt для Text-to-SQL, токенизатор Qwen и генерация без sampling. Сравнивались два способа дообучения.
+
+\begin{itemize}[noitemsep]
+\item Full Fine-Tuning обучает все параметры модели и сохраняет полный файл \texttt{model.safetensors}.
+\item LoRA обучает низкоранговые матрицы, сохраняя базовую модель отдельно и небольшой файл адаптера \texttt{adapter\_model.safetensors}.
+\end{itemize}
+
+В JSON конфигурации LoRA указан метод \texttt{lora}. Отдельный признак 4-bit-квантизации в этой конфигурации не зафиксирован, поэтому в отчёте используется название LoRA.
+
+\section{Данные}
+Для обучения использован расширенный Spider, подготовленный в проекте. Обучающая выборка содержит 8222 примера. Для validation использовались 300 примеров. Финальная проверка выполнена на официальном Spider 1.0 test, который содержит 2147 вопросов и 40 SQLite-баз.
+
+Подготовка теста проверена оценщиком v3. SHA-256 подготовленного теста равен \texttt{29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06}. Для выполнения SQL использовались базы в режиме только для чтения и ограничение времени запроса 5 секунд.
+
+\section{Методика эксперимента}
+Изменяемым фактором был способ адаптации модели. Размер модели, обучающие данные, число эпох и шаблон задачи сохранялись одинаковыми. Обучение проводилось в Kaggle на Tesla T4.
+
+\begin{table}[H]
+\centering
+\caption{Конфигурации обучения}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.1cm}ccp{5.5cm}}
+\toprule
+\textbf{Параметр} & \textbf{LoRA} & \textbf{Full FT} & \textbf{Примечание}\\
+\midrule
+Метод & LoRA & Full & способ адаптации\\
+Train & 8222 & 8222 & расширенный Spider\\
+Validation & 300 & 300 & одинаковая выборка\\
+Эпохи & 2 & 2 & одинаковое число эпох\\
+Learning rate & $1\times10^{-4}$ & $2\times10^{-5}$ & значения запусков\\
+Effective batch size & 16 & 16 & batch умноженный на accumulation\\
+Max length & 1024 & 1024 & токены\\
+Seed & 42 & 42 & фиксированный seed\\
+GPU & Tesla T4 & Tesla T4 & Kaggle\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Для LoRA использовались $r=16$, alpha $=32$, dropout $=0.05$ и target modules \texttt{all-linear}. Для итоговой оценки LoRA-адаптер был объединён с базовой моделью. После объединения обе модели загружались как обычные HF-чекпойнты одним оценщиком v3.
+
+\section{Метрики}
+Основной метрикой была Execution Accuracy. Она равна доле вопросов, для которых результат выполнения предсказанного SQL совпал с результатом выполнения эталонного SQL в соответствующей SQLite-базе.
+
+Дополнительно использовались Exact Match, Valid SQL Rate и Stop Rate. Для вычислительных затрат сохранялись время обучения, время инференса, размер весов и пиковая VRAM во время инференса.
+
+Пиковая VRAM обучения в исходных логах не была записана, поэтому в отчёте приведена только измеренная VRAM инференса.
+
+\section{Результаты обучения}
+\begin{table}[H]
+\centering
+\caption{Validation и параметры обучения}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Показатель} & \textbf{LoRA} & \textbf{Full FT}\\
+\midrule
+Всего параметров & 502830976 & 494032768\\
+Обучаемых параметров & 8798208 & 494032768\\
+Доля обучаемых параметров & 1,75\% & 100\%\\
+Validation loss до обучения & 0,7540 & 0,7678\\
+Validation loss после обучения & \textbf{0,2841} & 0,3340\\
+Token accuracy после обучения & \textbf{91,71\%} & 90,41\%\\
+Время обучения & 3264,0 с & 2706,9 с\\
+Размер результата & 35,2 МБ адаптер & 1,98 ГБ модель\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+В данных запусках LoRA показала меньший validation loss и большую token accuracy. Full Fine-Tuning обучал все параметры и сохранил полную модель.
+
+\section{Результаты на Spider test}
+\begin{table}[H]
+\centering
+\caption{Оценка на 2147 вопросах Spider test}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Метрика} & \textbf{LoRA} & \textbf{Full FT} & \textbf{Разница Full FT--LoRA}\\
+\midrule
+Execution Accuracy & \textbf{46,30\%} & 37,26\% & -9,04 п.п.\\
+Правильных ответов & 994/2147 & 800/2147 & -194\\
+Exact Match & \textbf{32,70\%} & 22,08\% & -10,62 п.п.\\
+Valid SQL Rate & \textbf{70,89\%} & 59,01\% & -11,88 п.п.\\
+Stop Rate & 99,63\% & 98,23\% & -1,40 п.п.\\
+Инференс & 313,2 с & 436,9 с & +123,6 с\\
+Пиковая VRAM инференса & 1,55 ГБ & 1,61 ГБ & +0,06 ГБ\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+На одинаковом Spider test LoRA получила 994 правильных ответа из 2147, Full Fine-Tuning получил 800. Разница составляет 194 вопроса, или 9,04 процентного пункта. Full Fine-Tuning также потребовал больше времени на генерацию полного теста.
+
+\subsection*{Разбивка по сложности}
+\begin{table}[H]
+\centering
+\caption{Execution Accuracy по сложности SQL}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Сложность} & \textbf{LoRA} & \textbf{Full FT} & \textbf{Разница}\\
+\midrule
+Easy & 74,26\% & 60,00\% & -14,26 п.п.\\
+Medium & 46,56\% & 35,12\% & -11,44 п.п.\\
+Hard & 35,42\% & 30,89\% & -4,53 п.п.\\
+Extra & 22,97\% & 20,73\% & -2,24 п.п.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Преимущество LoRA наблюдается во всех категориях сложности. Наибольшая разница получена для Easy и Medium.
+
+\section{Анализ результатов}
+Full Fine-Tuning не превзошёл LoRA в данном эксперименте. Его validation loss после обучения равен 0,3340, тогда как у LoRA он равен 0,2841. Та же направленность сохраняется на тесте по Execution Accuracy, Exact Match и Valid SQL Rate.
+
+Разница не объясняется только количеством обучаемых параметров. Запуски использовали разные learning rate. LoRA обучалась с $1\times10^{-4}$, Full Fine-Tuning с $2\times10^{-5}$. Поэтому результат показывает поведение данных конфигураций обучения и не является изолированным сравнением оптимальных гиперпараметров двух методов.
+
+Full Fine-Tuning сохранил полные веса размером около 1,98 ГБ. LoRA сохранила адаптер размером около 35,2 МБ. Это уменьшает размер передаваемого результата примерно в 56 раз при использовании базовой модели вместе с адаптером.
+
+\section{Ограничения}
+\begin{itemize}[noitemsep]
+\item Для каждого метода выполнен один запуск с seed 42.
+\item Конфигурации отличаются learning rate и параметрами batch, поэтому влияние метода нельзя отделить от влияния гиперпараметров.
+\item В логах обучения нет сопоставимого значения максимальной VRAM обучения.
+\item В отчёте используется проектная Execution Accuracy оценщика v3.
+\item Эксперимент с Qwen2.5-3B в этот отчёт не включён.
+\end{itemize}
+
+\section{Выводы}
+\begin{enumerate}
+\item На одном расширенном Spider и общем тесте из 2147 вопросов LoRA достигла 46,30\% Execution Accuracy, Full Fine-Tuning достиг 37,26\%.
+\item LoRA обучала 1,75\% параметров модели и сохранила адаптер размером 35,2 МБ. Full Fine-Tuning обучал 100\% параметров и сохранил модель размером около 1,98 ГБ.
+\item Validation loss LoRA оказался ниже, чем у Full Fine-Tuning, что согласуется с результатом на тесте.
+\item В данном запуске Full Fine-Tuning не дал прироста качества относительно LoRA.
+\item Для строгого сравнения оптимальных возможностей методов нужны дополнительные запуски с сопоставимым подбором learning rate и записью пикового потребления VRAM во время обучения.
+\end{enumerate}
+
+\section{Воспроизводимость}
+Для повторения эксперимента нужны репозиторий проекта, конфиг Full Fine-Tuning, архивы результатов, официальный Spider и оценщик v3.
+
+\begin{itemize}[noitemsep]
+\item Репозиторий: \url{https://github.com/Pavel-V418/BaseModel-vs-SFT}
+\item Коммит оценщика: \texttt{1bf6018f71a58551ca6f66077c7a1839a68f1f88}
+\item Full FT: \texttt{results\_sft\_0.5b\_full\_others\_r16\_lr2e-5\_s42.zip}
+\item LoRA: \texttt{results\_sft\_0.5b\_nfull\_others\_r16\_lr1e-4\_s42\_2ep.zip}
+\item Тестовые результаты: \texttt{metrics.json} и \texttt{predictions.jsonl} для обеих моделей.
+\end{itemize}
+
+Оценка подтверждена для 2147 вопросов и 40 SQLite-баз на Tesla T4 с FP16. Результаты сохранены в архивах полного запуска Kaggle.
+
+\section{Вклад участника №4}
+\begin{itemize}[noitemsep]
+\item Подготовлены воспроизводимые конфигурации и Kaggle-запуски.
+\item Выполнено обучение Qwen2.5-0.5B Full Fine-Tuning на 8222 примерах расширенного Spider.
+\item Сохранены полная модель, токенизатор, конфигурация, логи, метрики и график обучения.
+\item Выполнено сравнение Full Fine-Tuning с готовой 0.5B LoRA на общем Spider test.
+\item Подготовлены итоговые JSON с метриками, предсказания SQL и результаты оценки v3.
+\end{itemize}
+
+\end{document}

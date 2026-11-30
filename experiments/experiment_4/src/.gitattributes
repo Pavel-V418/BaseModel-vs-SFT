@@ -1,0 +1,2 @@
+# Preserve the SHA-256 of the participant's runner.
+kaggle_full_ft_eval.py -text
