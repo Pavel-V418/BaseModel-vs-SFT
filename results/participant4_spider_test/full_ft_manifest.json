@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "phase": "full",
+  "num_examples": 2147,
+  "source_commit": "1bf6018f71a58551ca6f66077c7a1839a68f1f88",
+  "runner_sha256": "75dd31cfff0a403b526aba00ee04c9eeedea55c8e8b478b4d3e1837383942c92",
+  "spider_archive_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "full_test_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+  "checkpoint_sha256": {
+    "config.json": "534104fec3fd32bf865879f1de3be53f7646d8d68903fdd38282f5071fff2d9b",
+    "generation_config.json": "106c6b255c2e8c08cd2928f54c94ba64099bfa70554751ba80773d479a104cd1",
+    "model.safetensors": "5b56e3d75c31375fe0530667e1f22b7464e37ea2fe272644363ccc76a17374b9",
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09"
+  },
+  "files_sha256": {
+    "test.jsonl": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "predictions.jsonl": "44e9904e85c5ff91cd42baed3e75973749601a22795d57d0048e07419bb3510f",
+    "metrics.json": "c8df9806bceb63f28942a1ca4f70cb62a6fdf0474fe63bd9656b111dded88572",
+    "run.log": "12d6fd2758f2dc336aeb5692c335bf593d56befd8adc42fe169ca0a9cd70dfe8"
+  }
+}
