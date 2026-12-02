@@ -24,6 +24,8 @@ import os
 import time
 from pathlib import Path
 
+import torch
+
 from datasets import load_dataset
 from transformers import TrainerCallback
 
@@ -218,7 +220,7 @@ def main() -> None:
 
     # --- модель и данные
     tokenizer = load_tokenizer(cfg["model"])
-    model = load_model(cfg["model"], method=cfg["method"])
+    model = load_model(cfg["model"], method=cfg["method"], model_dtype=cfg.get("model_dtype"))
     if cfg["method"] != "full" and cfg["training"].get("gradient_checkpointing", True):
         model.enable_input_require_grads()  # нужно для LoRA + gradient checkpointing
     train_ds, val_ds = load_data(cfg)
@@ -248,9 +250,16 @@ def main() -> None:
     print(f"[base] eval_loss = {before['eval_loss']:.4f}")
 
     # --- 2. обучение
-    t0 = time.time()
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    t0 = time.perf_counter()
     train_result = trainer.train()
-    train_time = time.time() - t0
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+    train_time = time.perf_counter() - t0
+    peak_allocated = torch.cuda.max_memory_allocated() if torch.cuda.is_available() else 0
+    peak_reserved = torch.cuda.max_memory_reserved() if torch.cuda.is_available() else 0
 
     # --- 3. validation loss ПОСЛЕ (лучший чекпоинт)
     live.phase = "after"
@@ -276,6 +285,9 @@ def main() -> None:
         "eval_after": {**after, "perplexity": ppl(after["eval_loss"])},
         "train_metrics": train_result.metrics,
         "train_time_sec": round(train_time, 1),
+        "optimizer_steps": trainer.state.global_step,
+        "peak_cuda_allocated_bytes": peak_allocated,
+        "peak_cuda_reserved_bytes": peak_reserved,
         "best_checkpoint": trainer.state.best_model_checkpoint,
         "adapter_dir": str(final_dir),
     }

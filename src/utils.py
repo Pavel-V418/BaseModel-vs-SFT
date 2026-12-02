@@ -104,7 +104,8 @@ def load_tokenizer(model_name: str):
     return tok
 
 
-def load_model(model_name: str, method: str = "lora", adapter: str | None = None):
+def load_model(model_name: str, method: str = "lora", adapter: str | None = None,
+               model_dtype: str | None = None):
     """Загружает модель.
 
     method:
@@ -114,6 +115,7 @@ def load_model(model_name: str, method: str = "lora", adapter: str | None = None
                Грузить fp16-веса для полного FT нельзя: AMP не умеет
                «unscale» fp16-градиенты.
     adapter: путь к обученному LoRA-адаптеру (для оценки SFT-модели).
+    model_dtype: явный dtype исходных весов, например float32 для общего протокола.
     """
     from transformers import AutoModelForCausalLM
 
@@ -134,6 +136,11 @@ def load_model(model_name: str, method: str = "lora", adapter: str | None = None
         kwargs[dkey] = compute_dtype()
     else:
         raise ValueError(f"Неизвестный method: {method}")
+
+    if model_dtype is not None:
+        if method == "qlora":
+            raise ValueError("model_dtype applies to unquantized training")
+        kwargs[dkey] = getattr(torch, model_dtype)
 
     model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
 
