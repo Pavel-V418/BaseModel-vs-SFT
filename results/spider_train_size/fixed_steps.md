@@ -132,6 +132,7 @@ PY
 )
 for n in 500 2000 6563; do
   run="spider_control_n${n}_s500"
+  mkdir -p "$WORK/control-adapters/$run"
   unzip -oq "$CONTROL/$run.zip" 'adapter/*' -d "$WORK/control-adapters/$run"
   CUDA_VISIBLE_DEVICES=0 python -m src.evaluate --model "$QWEN_SNAPSHOT" \
     --adapter "$WORK/control-adapters/$run/adapter" --mode zero \
