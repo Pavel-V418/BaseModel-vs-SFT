@@ -10,7 +10,7 @@
 
 | Эксперимент | Что сравнили | Главный результат |
 | --- | --- | --- |
-| **[1. Объём обучающих данных](experiments/experiment_1/README.md)** | Qwen2.5‑0.5B с LoRA на 500, 2 000 и 6 563 примерах из Expanded | Execution Accuracy на test выросла с **32,79% до 47,97%**. При двух эпохах вместе с объёмом данных росло число шагов обучения. |
+| **[1. Объём обучающих данных](experiments/experiment_1/README.md)** | Qwen2.5‑0.5B LoRA на 500, 2 000 и 6 563 примерах при 500 обновлениях | На test точность выросла с **33,81% до 46,02%** (**+12,20 п. п.**, 262 ответа). |
 | **[2. Способ генерации и SFT](experiments/experiment_2/README.md)** | Qwen2.5‑0.5B Base zero-shot и 4-shot, Instruct и два варианта SFT | На test **SFT Original — 50,95%**, Base zero-shot — 22,08%, Base 4-shot — 18,07%. |
 | **[3. Размер модели](experiments/experiment_3/README.md)** | Base и LoRA Expanded для 0.5B, 1.5B и 3B | На Spider test **3B LoRA — 67,21%**, лучший результат в серии. У 0.5B самый большой прирост к Base — **+27,15 п. п.** |
 | **[4. LoRA и Full Fine-Tuning](experiments/experiment_4/README.md)** | LoRA и Full Fine-Tuning Qwen2.5‑0.5B при общих LR и микробатче | На test **Full Fine-Tuning — 45,69%**, LoRA — 40,20%. Преимущество Full FT — **118 ответов**, или **+5,50 п. п.**. LoRA потребовала меньше видеопамяти. |
