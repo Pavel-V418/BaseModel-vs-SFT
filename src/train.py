@@ -235,6 +235,13 @@ def main() -> None:
         processing_class=tokenizer,
         peft_config=build_peft_config(cfg),
     )
+    initial_loss_scale = cfg["training"].get("fp16_initial_loss_scale")
+    if initial_loss_scale is not None:
+        scaler = trainer.accelerator.scaler
+        if scaler is not None:
+            scaler_state = scaler.state_dict()
+            scaler_state["scale"] = float(initial_loss_scale)
+            scaler.load_state_dict(scaler_state)
     live = LiveLogCallback(res_dir / f"{run_name}_live.json", run_name)
     trainer.add_callback(live)
     live.dump()

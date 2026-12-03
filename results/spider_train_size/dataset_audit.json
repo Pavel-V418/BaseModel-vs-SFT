@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "e73377bf3140867131efe475ede4ab7b2d0d001b61b0ab494752da5f6072cb2d",
+  "splits": {
+    "train": {
+      "rows": 8222,
+      "databases": 137,
+      "exact_duplicate_rows": 8,
+      "normalized_duplicate_rows": 24
+    },
+    "val": {
+      "rows": 434,
+      "databases": 9,
+      "exact_duplicate_rows": 0,
+      "normalized_duplicate_rows": 0
+    },
+    "test": {
+      "rows": 1034,
+      "databases": 20,
+      "exact_duplicate_rows": 0,
+      "normalized_duplicate_rows": 0
+    }
+  },
+  "archive_test_split": "Spider dev",
+  "validation_used": 300,
+  "overlaps": {
+    "train/val": {
+      "shared_databases": [],
+      "shared_normalized_examples": 0
+    },
+    "train/test": {
+      "shared_databases": [],
+      "shared_normalized_examples": 0
+    },
+    "val/test": {
+      "shared_databases": [],
+      "shared_normalized_examples": 0
+    }
+  }
+}
