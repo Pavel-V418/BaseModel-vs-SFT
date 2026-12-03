@@ -1,0 +1,93 @@
+{
+  "run_name": "controlled_05b_lora_s42_20261202_171659",
+  "config": {
+    "run_name": "controlled_05b_lora_s42_20261202_171659",
+    "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B/snapshots/060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "method": "lora",
+    "seed": 42,
+    "data": {
+      "train": "/kaggle/working/BaseModel-vs-SFT/data/train.jsonl",
+      "val": "/kaggle/working/BaseModel-vs-SFT/data/val_used_300.jsonl"
+    },
+    "train_size": null,
+    "val_size": null,
+    "completion_only_loss": true,
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": "all-linear"
+    },
+    "training": {
+      "learning_rate": 2e-05,
+      "num_train_epochs": 2,
+      "per_device_train_batch_size": 2,
+      "per_device_eval_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "max_length": 1024,
+      "warmup_steps": 50,
+      "lr_scheduler_type": "cosine",
+      "eval_steps": 100,
+      "logging_steps": 10,
+      "gradient_checkpointing": true
+    },
+    "report_to": "none",
+    "wandb_project": "base-vs-sft",
+    "hub_repo": null
+  },
+  "env": {
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "bf16": false,
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "trl": "1.18.1",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "kaggle": true
+  },
+  "params": {
+    "total": 502830976,
+    "trainable": 8798208
+  },
+  "train_size": 8222,
+  "val_size": 300,
+  "eval_before": {
+    "eval_loss": 0.8000200390815735,
+    "eval_model_preparation_time": 0.0195,
+    "eval_runtime": 15.0662,
+    "eval_samples_per_second": 19.912,
+    "eval_steps_per_second": 9.956,
+    "eval_entropy": 0.815338522195816,
+    "eval_mean_token_accuracy": 0.79098526318868,
+    "eval_num_tokens": 0.0,
+    "epoch": 0,
+    "perplexity": 2.2255855267355313
+  },
+  "eval_after": {
+    "eval_loss": 0.29734206199645996,
+    "eval_model_preparation_time": 0.0195,
+    "eval_runtime": 13.8737,
+    "eval_samples_per_second": 21.624,
+    "eval_steps_per_second": 10.812,
+    "eval_entropy": 0.2653069179753462,
+    "eval_mean_token_accuracy": 0.9108254154523213,
+    "eval_num_tokens": 4903760.0,
+    "epoch": 2.0,
+    "perplexity": 1.3462757304597792
+  },
+  "train_metrics": {
+    "train_runtime": 3488.0969,
+    "train_samples_per_second": 4.667,
+    "train_steps_per_second": 0.292,
+    "total_flos": 1.407863928588288e+16,
+    "train_loss": 0.25236835683492875,
+    "epoch": 2.0
+  },
+  "train_time_sec": 3488.5,
+  "optimizer_steps": 1018,
+  "peak_cuda_allocated_bytes": 2626159104,
+  "peak_cuda_reserved_bytes": 2761949184,
+  "best_checkpoint": "/kaggle/working/BaseModel-vs-SFT/outputs/controlled_05b_lora_s42_20261202_171659/checkpoint-600",
+  "adapter_dir": "/kaggle/working/BaseModel-vs-SFT/outputs/controlled_05b_lora_s42_20261202_171659/final"
+}

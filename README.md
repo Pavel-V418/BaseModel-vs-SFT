@@ -13,7 +13,7 @@
 | **[1. Объём обучающих данных](experiments/experiment_1/README.md)** | Qwen2.5‑0.5B с LoRA на 500, 2 000 и 6 563 примерах из Expanded | Execution Accuracy на test выросла с **32,79% до 47,97%**. При двух эпохах вместе с объёмом данных росло число шагов обучения. |
 | **[2. Способ генерации и SFT](experiments/experiment_2/README.md)** | Qwen2.5‑0.5B Base zero-shot и 4-shot, Instruct и два варианта SFT | На test **SFT Original — 50,95%**, Base zero-shot — 22,08%, Base 4-shot — 18,07%. |
 | **[3. Размер модели](experiments/experiment_3/README.md)** | Base и LoRA Expanded для 0.5B, 1.5B и 3B | На Spider test **3B LoRA — 67,21%**, лучший результат в серии. У 0.5B самый большой прирост к Base — **+27,15 п. п.** |
-| **[4. LoRA и Full Fine-Tuning](experiments/experiment_4/README.md)** | Обучение адаптера и обновление всех весов Qwen2.5‑0.5B | На test **LoRA — 46,30%**, Full Fine-Tuning — 37,26%. Запуски различались learning rate и размером микробатча. |
+| **[4. LoRA и Full Fine-Tuning](experiments/experiment_4/README.md)** | LoRA и Full Fine-Tuning Qwen2.5‑0.5B при общих LR и микробатче | На test **Full Fine-Tuning — 45,69%**, LoRA — 40,20%. Преимущество Full FT — **118 ответов**, или **+5,50 п. п.**. LoRA потребовала меньше видеопамяти. |
 | **[5. Ошибки и порядок таблиц](experiments/experiment_5/README.md)** | Категории ошибок и четыре порядка таблиц для Base, SFT Original и SFT Expanded | На dev при перестановке таблиц верность ответа менялась в среднем у **8,5–15,1%** вопросов, в зависимости от модели. |
 
 ## Данные и оценка

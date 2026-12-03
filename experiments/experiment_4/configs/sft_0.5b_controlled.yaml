@@ -1,0 +1,36 @@
+{
+  "run_name": "controlled_05b_full_s42",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "method": "full",
+  "seed": 42,
+  "data": {
+    "train": "data/train.jsonl",
+    "val": "data/val_used_300.jsonl"
+  },
+  "train_size": null,
+  "val_size": null,
+  "completion_only_loss": true,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": "all-linear"
+  },
+  "training": {
+    "learning_rate": 2e-05,
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 2,
+    "per_device_eval_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "max_length": 1024,
+    "warmup_steps": 50,
+    "lr_scheduler_type": "cosine",
+    "eval_steps": 100,
+    "logging_steps": 10,
+    "gradient_checkpointing": true
+  },
+  "report_to": "none",
+  "wandb_project": "base-vs-sft",
+  "hub_repo": null,
+  "model_dtype": "float32"
+}

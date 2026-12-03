@@ -1,0 +1,50 @@
+{
+  "full": {
+    "model.safetensors": {
+      "bytes": 1976163472,
+      "sha256": "7271c664b81e480e639d96f35712cb9e2a509988ab114148ccb904f73d3a6071"
+    },
+    "config.json": {
+      "bytes": 1308,
+      "sha256": "534104fec3fd32bf865879f1de3be53f7646d8d68903fdd38282f5071fff2d9b"
+    },
+    "generation_config.json": {
+      "bytes": 165,
+      "sha256": "106c6b255c2e8c08cd2928f54c94ba64099bfa70554751ba80773d479a104cd1"
+    },
+    "tokenizer (1).json": {
+      "bytes": 11421892,
+      "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+    },
+    "tokenizer_config (1).json": {
+      "bytes": 696,
+      "sha256": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+    },
+    "chat_template (1).jinja": {
+      "bytes": 2427,
+      "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5"
+    }
+  },
+  "lora": {
+    "adapter_model.safetensors": {
+      "bytes": 35237104,
+      "sha256": "bf5fd8985069c0cd9b62cb289f99a09580b08c88cfa82285c29e638c560d6a2b"
+    },
+    "adapter_config.json": {
+      "bytes": 1262,
+      "sha256": "f89d9575a452f3aa6f97e96b011ef9294f70b8255dc3c0b45c70f6077742516c"
+    },
+    "tokenizer.json": {
+      "bytes": 11421892,
+      "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+    },
+    "tokenizer_config.json": {
+      "bytes": 696,
+      "sha256": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+    },
+    "chat_template.jinja": {
+      "bytes": 2427,
+      "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5"
+    }
+  }
+}
