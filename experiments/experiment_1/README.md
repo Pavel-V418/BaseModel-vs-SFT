@@ -83,7 +83,7 @@ unzip -o data/spider_expanded_restored.zip -d data/expanded_restored
 ### Обучение адаптеров
 
 Окружение обучения и установка зависимостей описаны в
-[ноутбуке Kaggle](../experiment_3/notebooks/kaggle_train.ipynb). Используйте
+[ноутбуке Kaggle](../experiment_3/notebooks/lora_experiment/kaggle_train.ipynb). Используйте
 поставляемый Kaggle PyTorch и одну GPU T4. Вместо пересборки данных
 используйте распакованные файлы `expanded_restored`.
 

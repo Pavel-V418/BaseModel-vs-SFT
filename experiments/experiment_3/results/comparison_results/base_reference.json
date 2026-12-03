@@ -1,0 +1,119 @@
+{
+  "0.5b": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "num_examples": 2147,
+    "overall": {
+      "execution_accuracy": 0.2207731718677224,
+      "exact_match": 0.09874243129948766,
+      "valid_sql_rate": 0.6469492314857941,
+      "stop_rate": 0.7587331159757802
+    },
+    "by_difficulty": {
+      "easy": {
+        "execution_accuracy": 0.48936170212765956,
+        "exact_match": 0.37872340425531914,
+        "valid_sql_rate": 0.8191489361702128,
+        "stop_rate": 0.6787234042553192
+      },
+      "medium": {
+        "execution_accuracy": 0.20420070011668612,
+        "exact_match": 0.01866977829638273,
+        "valid_sql_rate": 0.6732788798133023,
+        "stop_rate": 0.7572928821470245
+      },
+      "hard": {
+        "execution_accuracy": 0.09935205183585313,
+        "exact_match": 0.038876889848812095,
+        "valid_sql_rate": 0.5572354211663066,
+        "stop_rate": 0.8272138228941684
+      },
+      "extra": {
+        "execution_accuracy": 0.06442577030812324,
+        "exact_match": 0.0,
+        "valid_sql_rate": 0.4733893557422969,
+        "stop_rate": 0.7787114845938375
+      }
+    },
+    "source_commit": "f2198500509676bdd5390cc5219f73af10ebe5e4"
+  },
+  "1.5b": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "num_examples": 2147,
+    "overall": {
+      "execution_accuracy": 0.4769445738239404,
+      "exact_match": 0.1471821145784816,
+      "valid_sql_rate": 0.8192827200745226,
+      "stop_rate": 0.5156031672100605
+    },
+    "by_difficulty": {
+      "easy": {
+        "execution_accuracy": 0.7276595744680852,
+        "exact_match": 0.5,
+        "valid_sql_rate": 0.9425531914893617,
+        "stop_rate": 0.6404255319148936
+      },
+      "medium": {
+        "execution_accuracy": 0.5274212368728122,
+        "exact_match": 0.03500583430571762,
+        "valid_sql_rate": 0.8494749124854143,
+        "stop_rate": 0.4644107351225204
+      },
+      "hard": {
+        "execution_accuracy": 0.31533477321814257,
+        "exact_match": 0.10583153347732181,
+        "valid_sql_rate": 0.7408207343412527,
+        "stop_rate": 0.4924406047516199
+      },
+      "extra": {
+        "execution_accuracy": 0.23529411764705882,
+        "exact_match": 0.0056022408963585435,
+        "valid_sql_rate": 0.6862745098039216,
+        "stop_rate": 0.5042016806722689
+      }
+    },
+    "source_commit": "1bf6018f71a58551ca6f66077c7a1839a68f1f88"
+  },
+  "3b": {
+    "model": "Qwen/Qwen2.5-3B",
+    "model_revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+    "dataset_sha256": "29d5638dbe53dd36b24ddef2384b7a365f2af65c085d044ab7b032f4c1bdcf06",
+    "num_examples": 2147,
+    "overall": {
+      "execution_accuracy": 0.5528644620400559,
+      "exact_match": 0.17978574755472754,
+      "valid_sql_rate": 0.8900791802515138,
+      "stop_rate": 0.9948765719608756
+    },
+    "by_difficulty": {
+      "easy": {
+        "execution_accuracy": 0.7829787234042553,
+        "exact_match": 0.5936170212765958,
+        "valid_sql_rate": 0.9851063829787234,
+        "stop_rate": 0.9957446808510638
+      },
+      "medium": {
+        "execution_accuracy": 0.6009334889148191,
+        "exact_match": 0.040840140023337225,
+        "valid_sql_rate": 0.9206534422403734,
+        "stop_rate": 0.9964994165694282
+      },
+      "hard": {
+        "execution_accuracy": 0.4168466522678186,
+        "exact_match": 0.1490280777537797,
+        "valid_sql_rate": 0.8747300215982722,
+        "stop_rate": 0.9978401727861771
+      },
+      "extra": {
+        "execution_accuracy": 0.31092436974789917,
+        "exact_match": 0.008403361344537815,
+        "valid_sql_rate": 0.711484593837535,
+        "stop_rate": 0.9859943977591037
+      }
+    },
+    "source_commit": "1bf6018f71a58551ca6f66077c7a1839a68f1f88"
+  }
+}

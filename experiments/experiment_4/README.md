@@ -15,7 +15,7 @@ LoRA дала на **194 правильных результата больше*
 - [Отчёт участника №4 в PDF](docs/otchet_uchastnika_4_full_vs_lora.pdf) и [исходник LaTeX](docs/otchet_uchastnika_4_full_vs_lora.tex).
 - [Метрики Full Fine-Tuning](results/sft_0.5b_full_others_r16_lr2e-5_s42_test_metrics.json) и [метрики объединённого LoRA-чекпоинта](results/sft_0.5b_nfull_others_r16_lr1e-4_s42_2ep_test_metrics.json).
 - [Итог обучения Full Fine-Tuning](results/sft_0.5b_full_others_r16_lr2e-5_s42_train.json), [история по шагам](results/sft_0.5b_full_others_r16_lr2e-5_s42_log_history.json) и [графики](results/sft_0.5b_full_others_r16_lr2e-5_s42_curves.png).
-- [Общий конфиг Full Fine-Tuning](../../configs/sft_0.5b_full.yaml) и [исторический прогон LoRA в эксперименте 3](../experiment_3/results/training_0.5b).
+- [Общий конфиг Full Fine-Tuning](../../configs/sft_0.5b_full.yaml). Для сравнения использован исходный адаптер 0.5B LoRA `sft_0.5b_nfull_others_r16_lr1e-4_s42_2ep`.
 
 В [коммите 39e4f59](https://github.com/Pavel-V418/BaseModel-vs-SFT/commit/39e4f596de0be98d15af3c6f9d6b46d5e4f2141b) опубликованы отчёт и логи обучения. [Ветка участника №4](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/3628d33b617eccd78ce1b0a796b1a89dbc240e3c) содержит дополнительные материалы.
 
@@ -33,7 +33,7 @@ LoRA дала на **194 правильных результата больше*
 
 Для Full Fine-Tuning откройте [ноутбук участника](notebooks/participant4_full_ft_kaggle.ipynb) в Kaggle и выберите Tesla T4. Распакуйте [Spider Expanded](../../data/spider_expanded_restored.zip) и подключите файлы train.jsonl и val.jsonl. В ячейке подготовки данных замените переменную source на путь к своему Kaggle Input. Сначала выполните пробное обучение с SMOKE = True. Для полного прогона выставьте SMOKE = False. Ниже приведён альтернативный запуск из терминала.
 
-Для повторной оценки готовых моделей понадобятся каталог Full Fine-Tuning и объединённый LoRA-чекпоинт. Если веса уже сохранены, переходите к оценке. Чтобы повторить обучение, используйте Kaggle с одной Tesla T4, зависимости из [ноутбука обучения 0.5B](../experiment_3/notebooks/kaggle_train.ipynb) и [архив Spider Expanded](../../data/spider_expanded_restored.zip). Команды ниже выполняются в Bash из корня проекта.
+Для повторной оценки готовых моделей понадобятся каталог Full Fine-Tuning и объединённый LoRA-чекпоинт. Если веса уже сохранены, переходите к оценке. Чтобы повторить обучение, используйте Kaggle с одной Tesla T4, зависимости из [ноутбука обучения 0.5B](../experiment_3/notebooks/lora_experiment/kaggle_train.ipynb) и [архив Spider Expanded](../../data/spider_expanded_restored.zip). Команды ниже выполняются в Bash из корня проекта.
 
 ```bash
 python -m zipfile -e data/spider_expanded_restored.zip data/expanded_restored

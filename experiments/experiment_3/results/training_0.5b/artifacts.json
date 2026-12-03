@@ -1,0 +1,8 @@
+{
+  "source_archive": "results_sft_0.5b_lora_nfull_others_r16_lr1e-4_s42_2ep_eval50_b2.zip",
+  "source_archive_sha256": "c9bc5fd47909a63d5649b1f7a738e8262a6366f3c06e13b107161d029ad96fda",
+  "adapter_sha256": {
+    "adapter_config.json": "84e4ad4ecb416937774e245360d9a7eaabe565051b6b0a2d4750ff8d39df9e67",
+    "adapter_model.safetensors": "57b2c168edc498e1bdb8350db80541857655b69ebbd333d03c9d1fb6f60d1a0b"
+  }
+}

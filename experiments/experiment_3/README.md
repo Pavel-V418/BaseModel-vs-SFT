@@ -1,96 +1,44 @@
-# Эксперимент 3. Сравнение Qwen2.5 разных размеров
+# Эксперимент 3. Размер Qwen2.5 и эффект LoRA
 
-**Генерация SQL с Qwen2.5 на Spider 1.0**
+Сравниваем Qwen2.5 Base и SFT Expanded для 0.5B, 1.5B и 3B на официальном Spider 1.0 test. Все три SFT-модели обучены обычной LoRA с базой в FP16 на Tesla T4.
 
-Проектная практика НИЯУ МИФИ
+## Обучение
 
-По вопросу на естественном языке и схеме базы модель пишет SQL. Мы сравнили базовые и дообученные Qwen2.5-0.5B, 1.5B и 3B на одних и тех же **2 147 вопросах из 40 SQLite-баз**.
+| Модель | Ноутбук | Артефакты | Шагов | Лучший чекпоинт | Validation loss | Время |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 0.5B | [Kaggle](notebooks/lora_experiment/kaggle_train.ipynb) | [Логи и метрики](results/training_0.5b) | 1 018 | 450 | 0,28610 | 56 мин |
+| 1.5B | [Kaggle](notebooks/lora_experiment/kaggle_train_1.5b.ipynb) | [Логи и метрики](results/training_1.5b) | 1 018 | 400 | 0,20716 | 1 ч 43 мин |
+| 3B | [Kaggle](notebooks/lora_experiment/kaggle_train_3b_lora.ipynb) | [Логи и метрики](results/training_3b) | 1 018 | 450 | 0,19130 | 3 ч 3 мин |
 
-[Результаты сравнения](results/comparison_results) · [Запуск оценки в Kaggle](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) · [Подготовка данных](../../docs/data.md)
+Параметры обучения: Spider Expanded, 8 222 train и 300 validation, две эпохи, обучающий микробатч 2 × накопление 8, контекст 1 024 токена, learning rate `1e-4`, cosine, 50 шагов разогрева, seed 42. Настройки LoRA: `r=16`, `alpha=32`, `dropout=0.05`, `all-linear`. Loss считался по SQL-ответу. Валидация и сохранение чекпоинтов выполнялись каждые 50 шагов. Batch валидации 2. Итоговый адаптер выбирался по минимальному validation loss.
 
-## Что показал эксперимент
+У новых прогонов 0.5B и 3B побайтово совпадают манифесты обучающих данных. Для исторической 1.5B совпадают размеры выборок и настройки, а побайтовое совпадение исходных файлов train/validation с восстановленным архивом не подтверждено. Для повторного обучения новых 0.5B и 3B подключите [spider_expanded_restored.zip](../../data/spider_expanded_restored.zip) как Kaggle Input.
 
-### Что меняет SFT у Qwen2.5-0.5B
+## Execution Accuracy на Spider test
 
-Исторический zero-shot замер на официальном Spider 1.0 test. Все три варианта перепроверены оценщиком v3.
-
-| Конфигурация | Execution Accuracy | Совпавшие результаты |
-| --- | ---: | ---: |
-| Base | 22,08% | 474 / 2 147 |
-| SFT Original · 6 563 примера | **50,95%** | **1 094 / 2 147** |
-| SFT Expanded · 8 222 примера | 46,30% | 994 / 2 147 |
-
-SFT Original дал прирост **28,88 п. п.** к Base. Результат Expanded оказался на **4,66 п. п.** ниже Original. [Исходные результаты Base и SFT](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/1bf6018f71a58551ca6f66077c7a1839a68f1f88/results/spider_test/README.md)
-
-### Base и SFT Expanded по размерам
-
-| Модель | Base | SFT Expanded | Прирост |
+| Модель | Base, zero-shot | LoRA Expanded | Прирост, п. п. |
 | --- | ---: | ---: | ---: |
-| Qwen2.5-0.5B | 22,08% (474 / 2 147) | 46,30% (994 / 2 147) | **+24,22 п. п.** |
-| Qwen2.5-1.5B | 47,69% (1 024 / 2 147) | 61,57% (1 322 / 2 147) | **+13,88 п. п.** |
-| Qwen2.5-3B · NF4 → NF4 | 51,37% (1 103 / 2 147) | 59,76% (1 283 / 2 147) | **+8,38 п. п.** |
-| Qwen2.5-3B · FP16 → NF4 | 55,29% (1 187 / 2 147) | 59,76% (1 283 / 2 147) | +4,47 п. п. |
+| 0.5B | 22,08% (474/2 147) | 49,23% (1 057/2 147) | **+27,15** |
+| 1.5B | 47,69% (1 024/2 147) | 61,57% (1 322/2 147) | +13,88 |
+| 3B | 55,29% (1 187/2 147) | **67,21%** (1 443/2 147) | +11,92 |
 
-Base 3B показала наибольшую Execution Accuracy среди базовых моделей. После SFT лидировала 1.5B с 1 322 совпавшими результатами. У 0.5B наибольший прирост. У 3B SFT остался лучший текстовый Exact Match (40,38%). [Сводка Base и SFT](results/comparison_results/base_vs_sft.csv) · [Разбивка по сложности](results/comparison_results/base_vs_sft_by_difficulty.csv) · [Сравнение моделей после SFT](results/comparison_results/comparison.csv)
+В серии LoRA наибольшая Execution Accuracy у 3B. Она решила на 121 вопрос больше, чем 1.5B. Наибольший прирост относительно своей Base у 0.5B.
 
-Для каждого размера совпадают ревизия базовой модели, порядок вопросов и настройки генерации v3. Base 0.5B взята из предыдущего прогона с пересчётом SQL оценщиком v3. В сводке, разбивке по сложности и на графике для 3B используется пара NF4 → NF4. Замер Base 3B в FP16 приведён в таблице для справки. [Отчёт участника №2](results/comparison_results/base/report.md) · [Исходный ZIP](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/5ebcb9296e5c14a046f7bb68d9e604ebef35f1f2/results/spider_test/Qwen2.5-Base-Spider-test.zip)
+![Execution Accuracy моделей Qwen2.5 Base и LoRA Expanded на Spider test](results/comparison_results/base_vs_lora.png)
 
-В контрольном прогоне 3B Base и SFT использовали одну ревизию, 4-битный NF4 с двойным квантованием и вычислениями в FP16. Проверены те же 2 147 вопросов с оценщиком v3 и одинаковыми параметрами zero-shot генерации. Base запускалась без адаптера. SFT дала **+8,38 п. п.** по проектной Execution Accuracy. Только SFT ответила верно на 398 вопросах, только Base — на 218. [Метрики Base NF4](results/comparison_results/base/results/base_3b_nf4_zero_eval_metrics.json) · [Предсказания](results/comparison_results/base/results/base_3b_nf4_zero_eval.jsonl) · [Аудит](results/comparison_results/base/results/base_3b_nf4_audit.json) · [Коммит участника №2](https://github.com/Pavel-V418/BaseModel-vs-SFT/tree/1991e9551dfc9ef8c108d54bbb85d1efc67f3d56)
+[Таблица Base и LoRA](results/comparison_results/base_vs_lora.csv) · [Разбивка по сложности](results/comparison_results/base_vs_lora_by_difficulty.csv) · [Метрики и предсказания](results/comparison_results) · [Манифест SHA‑256](results/comparison_results/manifest.json)
 
-![Execution Accuracy на Spider test, обе конфигурации 3B в NF4](results/comparison_results/base_vs_sft.png)
+Все адаптеры оценены в FP16 на Tesla T4 через v3 на одном тесте из 2 147 вопросов и 40 SQLite-баз. Из [базовых замеров участника №2](results/comparison_results/base/report.md) для 0.5B использован пересчёт сохранённых ответов оценщиком v3, а для 1.5B и 3B — замеры FP16 на T4.
 
-## Данные и протокол
+## Как провести общий замер
 
-| Выборка | Вопросов | Назначение |
-| --- | ---: | --- |
-| Spider Original train | 6 563 | Обучение исходного SFT 0.5B |
-| Spider Expanded train | 8 222 | Обучение трёх моделей. Включает 1 659 примеров из `train_others.json` |
-| Validation | 434 → 300 | Базы выделены из обучающей части, 300 вопросов использованы для выбора чекпоинта |
-| Официальный Spider dev | 1 034 | Отдельный исторический замер. `src.data` сохраняет dev под именем `test.jsonl` |
-| **Официальный Spider test** | **2 147** | Итоговый замер на 40 базах из `test_database/` |
+1. Импортируйте [ноутбук сравнения трёх моделей](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb). Включите GPU T4 и Internet.
+2. Через Add Input подключите три ZIP полного обучения. Подойдут и автоматически распакованные Kaggle папки с `outputs/<run>/final/`.
 
-Для трёх запусков Expanded использовались две эпохи, seed 42, learning rate `1e-4` и ранг адаптера 16. Ошибка обучения считалась по SQL-ответу. Для 3B набор Expanded восстановлен по коду и сверён по составу сплитов и статистикам. Побайтовая идентичность исходным историческим файлам train/val не подтверждена. [Документация по данным](../../docs/data.md) · [Официальный Spider 1.0](https://yale-lily.github.io/spider/)
+   - `results_sft_0.5b_lora_nfull_others_r16_lr1e-4_s42_2ep_eval50_b2.zip`
+   - `results_sft_1.5b_nfull_others_r16_lr1e-4_s42_2ep.zip`
+   - `results_sft_3b_lora_nfull_others_r16_lr1e-4_s42_2ep.zip`
 
-При итоговой оценке модель получает схему и исходный вопрос в русском шаблоне `Схема базы / Вопрос / SQL`. Для всех моделей применяются zero-shot и greedy-генерация, до 256 новых токенов, batch 16, левый padding и seed 42. Предсказание и эталон выполняются в отдельных read-only соединениях SQLite с лимитом 5 секунд на запрос.
-
-- **Execution Accuracy** — совпадение результатов выполнения SQL на исходной базе.
-- **Exact Match** — текстовое совпадение SQL после нормализации регистра и пробелов.
-- **Valid SQL** — доля запросов, которые SQLite выполнила с результатом в пределах лимита.
-
-В таблицах приведены проектные метрики v3. Для лидерборда Spider предусмотрена отдельная метрика Test Suite Accuracy. [Описание оценщика v3](https://github.com/Pavel-V418/BaseModel-vs-SFT/blob/1bf6018f71a58551ca6f66077c7a1839a68f1f88/docs/evaluation.md)
-
-## Воспроизведение в Kaggle
-
-1. **Обучение.** Откройте ноутбук нужной модели, включите T4 и Internet, затем выполните smoke по инструкции в первой ячейке. Для 3B подключите восстановленный набор `spider_expanded_restored.zip` через Add Input.
-
-   | Модель | Ноутбук | Validation loss до → после |
-   | --- | --- | ---: |
-   | 0.5B | [Обучение LoRA](notebooks/kaggle_train.ipynb) | 0,7540 → 0,2841 |
-   | 1.5B | [Обучение LoRA](notebooks/kaggle_train_1.5b.ipynb) | 0,6558 → 0,2072 |
-   | 3B | [Обучение QLoRA](notebooks/kaggle_train_3b_qlora.ipynb) | 0,6924 → 0,2059 |
-
-2. **Оценка 0.5B и 1.5B.** Подключите адаптеры и запустите [ноутбук оценки двух моделей](notebooks/kaggle_evaluate_sft_spider_test.ipynb). Начните со smoke на 24 вопросах, затем включите `RUN_FULL`. [Подробная инструкция](notebooks/kaggle_evaluate_sft_spider_test.md)
-3. **Сравнение трёх моделей после SFT.** В [ноутбуке сравнения](notebooks/kaggle_compare_three_sft_spider_test_v3.ipynb) подключите сохранённые результаты 0.5B и 1.5B и архив адаптера 3B. Ноутбук проверяет предыдущие результаты, генерирует ответы 3B и собирает общие таблицы и графики. Исходники оценщика v3 включены в ноутбук и проверяются по хешам Git.
-4. **Замеры Base.** [Ноутбук участника №2](results/comparison_results/base/kaggle_spider_base_sizes.ipynb) воспроизводит полные прогоны 1.5B и 3B. Отчёт и сохранённые предсказания всех трёх размеров лежат в [папке Base](results/comparison_results/base).
-
-Для локальной подготовки Expanded распакуйте содержимое `spider_data/` из официального архива в `data/spider/` и выполните команды из [корня проекта](../../README.md).
-
-```bash
-python -m pip install -r requirements.txt
-python -m src.data --spider_dir data/spider --out_dir data/spider_others --val_size 400 --seed 42 --include_others
-```
-
-Зависимости Kaggle-прогонов описаны в соответствующих ноутбуках. Для итоговой оценки используйте их зафиксированный v3. Локальные `src/evaluate.py` и `src/parse.py` в этой ветке содержат заготовки.
-
-## Карта репозитория
-
-| Папка | Содержимое |
-| --- | --- |
-| [`configs/`](../../configs) | Конфигурации LoRA, QLoRA и отдельного эксперимента Full Fine-Tuning |
-| [`src/`](../../src) | Подготовка данных, обучение, графики и запуск Kaggle-оценки |
-| [`notebooks/`](notebooks) | Ноутбуки обучения и оценки |
-| [`results/training_0.5b/`](results/training_0.5b) · [`training_1.5b/`](results/training_1.5b) · [`training_3b/`](results/training_3b) | Отчёты, история обучения и графики по моделям |
-| [`results/comparison_results/`](results/comparison_results) | Метрики, предсказания по каждому вопросу, графики и [манифест SHA‑256](results/comparison_results/manifest.json) |
-| [`tests/`](../../tests) | Тесты подготовки данных и парсера |
-
-Исходные SQLite-базы и веса адаптеров подключаются отдельно. В `results/` хранятся отчёты обучения и результаты оценки.
+3. Ноутбук проверяет официальный `spider_data.zip` по SHA‑256 и использует оценщик v3 на коммите `1bf6018f71a58551ca6f66077c7a1839a68f1f88`. Можно подключить исходный ZIP через Add Input. Если он не подключён, ноутбук попробует скачать архив с зеркала. Вход для оценки содержит официальный test из 2 147 вопросов. Обучающий архив Expanded содержит dev из 1 034 вопросов.
+4. Сначала выполните Run All с `RUN_FULL = False`. Smoke проверяет 24 вопроса для каждой модели. Затем установите `RUN_FULL = True` в последней ячейке и выполните её или запустите Save Version → Save & Run All. Протокол генерации: zero-shot, исходный русский промпт, greedy, максимум 256 новых токенов, batch 16 и seed 42. SQLite открывается в read-only с лимитом 5 секунд на запрос.
+5. Скачайте из Output `lora_three_spider_test_v3_full.zip` и `.zip.sha256`. Архив содержит JSONL предсказаний, метрики, сводку Base и LoRA, разбивку по сложности, график и проверяемый манифест.
